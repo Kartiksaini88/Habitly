@@ -4,10 +4,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habitly</title>
+    <title>Habitly - Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h1>Habitly</h1>
-    <h2>Created by Kartik Saini</h2>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>Habitly<span>.</span></h1>
+                <p class="date">Thursday, December 3, 2026</p>
+            </div>
+
+            <button class="theme-btn">☀️</button>
+        </header>
+
+        <!-- Quote Section -->
+        <section class="quote-card">
+            <h2>
+                “When you do not know of a thing say so plainly.”
+            </h2>
+
+            <p>— Umar Ibn Al-Khattab (R.A)</p>
+        </section>
+
+        <!-- Summary Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h2>0/4</h2>
+                <p>Done today</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>0 days</h2>
+                <p>Best streak</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>21%</h2>
+                <p>Week rate</p>
+            </div>
+
+        </section>
+
+        <!-- Add Habit Section -->
+        <section class="add-habit">
+
+            <h3>Add a habit</h3>
+
+            <div class="habit-input">
+                <input
+                    type="text"
+                    placeholder="e.g. Stretch for 10 minutes"
+                >
+
+                <button class="add-btn">Add habit</button>
+            </div>
+
+            <div class="emoji-list">
+                <button class="emoji active">💧</button>
+                <button class="emoji">📚</button>
+                <button class="emoji">🏃</button>
+                <button class="emoji">🧘</button>
+                <button class="emoji">💻</button>
+                <button class="emoji">🌅</button>
+                <button class="emoji">🎨</button>
+                <button class="emoji">💪</button>
+            </div>
+
+        </section>
+
+        <!-- Weekly Progress -->
+        <section class="weekly-section">
+
+            <h3>This week</h3>
+
+            <div class="weekly-chart">
+
+                <div class="day">
+                    <span class="percentage">75%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 75%;"></div>
+                    </div>
+                    <span class="day-name">Fri</span>
+                </div>
+
+                <div class="day">
+                    <span class="percentage">75%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 75%;"></div>
+                    </div>
+                    <span class="day-name">Sat</span>
+                </div>
+
+                <div class="day">
+                    <span class="percentage">0%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0%;"></div>
+                    </div>
+                    <span class="day-name">Sun</span>
+                </div>
+
+                <div class="day">
+                    <span class="percentage">0%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0%;"></div>
+                    </div>
+                    <span class="day-name">Mon</span>
+                </div>
+
+                <div class="day">
+                    <span class="percentage">0%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0%;"></div>
+                    </div>
+                    <span class="day-name">Tue</span>
+                </div>
+
+                <div class="day">
+                    <span class="percentage">0%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0%;"></div>
+                    </div>
+                    <span class="day-name">Wed</span>
+                </div>
+
+                <div class="day today">
+                    <span class="percentage">0%</span>
+                    <div class="bar-container">
+                        <div class="bar" style="height: 0%;"></div>
+                    </div>
+                    <span class="day-name">Thu</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Your Habits -->
+        <section class="habits-section">
+
+            <div class="habits-header">
+                <h3>Your habits</h3>
+
+                <div class="filters">
+                    <button class="filter active">All</button>
+                    <button class="filter">Done today</button>
+                    <button class="filter">Pending</button>
+                </div>
+            </div>
+
+            <div class="habits-grid">
+
+                <!-- Habit 1 -->
+                <article class="habit-card">
+
+                    <div class="habit-info">
+                        <span class="habit-icon">🏃</span>
+
+                        <div>
+                            <h4>Morning run</h4>
+                            <p>🔥 0 day streak</p>
+                        </div>
+
+                        <button class="delete-btn">▤</button>
+                    </div>
+
+                    <button class="complete-btn">
+                        <span class="circle"></span>
+                        Mark as done
+                    </button>
+
+                </article>
+
+                <!-- Habit 2 -->
+                <article class="habit-card">
+
+                    <div class="habit-info">
+                        <span class="habit-icon">🧘</span>
+
+                        <div>
+                            <h4>Meditate</h4>
+                            <p>🔥 0 day streak</p>
+                        </div>
+
+                        <button class="delete-btn">▤</button>
+                    </div>
+
+                    <button class="complete-btn">
+                        <span class="circle"></span>
+                        Mark as done
+                    </button>
+
+                </article>
+
+                <!-- Habit 3 -->
+                <article class="habit-card">
+
+                    <div class="habit-info">
+                        <span class="habit-icon">💻</span>
+
+                        <div>
+                            <h4>Code for 1 hour</h4>
+                            <p>🔥 0 day streak</p>
+                        </div>
+
+                        <button class="delete-btn">▤</button>
+                    </div>
+
+                    <button class="complete-btn">
+                        <span class="circle"></span>
+                        Mark as done
+                    </button>
+
+                </article>
+
+                <!-- Habit 4 -->
+                <article class="habit-card">
+
+                    <div class="habit-info">
+                        <span class="habit-icon">💧</span>
+
+                        <div>
+                            <h4>Drink water</h4>
+                            <p>🔥 0 day streak</p>
+                        </div>
+
+                        <button class="delete-btn">▤</button>
+                    </div>
+
+                    <button class="complete-btn">
+                        <span class="circle"></span>
+                        Mark as done
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            Built with the CodGen Frontend Internship | codgen.in
+        </footer>
+
+    </div>
+
 </body>
 </html>
