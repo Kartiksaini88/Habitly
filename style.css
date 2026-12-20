@@ -17,12 +17,14 @@
 
     --danger: #ef4444;
 
-    --spacing: 8px;
     --card-radius: 12px;
+    --spacing: 8px;
 }
 
 
-/* RESET */
+/* =========================
+   RESET
+========================= */
 
 * {
     margin: 0;
@@ -40,13 +42,19 @@ body {
 
 button,
 input {
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
 }
 
 button {
     cursor: pointer;
     transition: 0.2s ease;
 }
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
 
 .container {
     width: 100%;
@@ -56,17 +64,20 @@ button {
 }
 
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 
 .header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     margin-bottom: 16px;
 }
 
 .header h1 {
     font-size: 28px;
+    font-weight: 700;
 }
 
 .header h1 span {
@@ -87,28 +98,40 @@ button {
 }
 
 
-/* QUOTE */
+/* =========================
+   QUOTE CARD
+========================= */
 
 .quote-card {
-    background: linear-gradient(110deg, #0d2848, #153e66);
+    background: linear-gradient(
+        110deg,
+        #0d2848,
+        #153e66
+    );
+
     border: 1px solid var(--border-color);
     border-radius: var(--card-radius);
+
     padding: 24px;
     margin-bottom: 16px;
 }
 
 .quote-card h2 {
     font-size: 18px;
+    font-weight: 600;
     margin-bottom: 8px;
 }
 
 .quote-card p {
     color: var(--teal-light);
     font-size: 12px;
+    font-weight: 600;
 }
 
 
-/* SUMMARY */
+/* =========================
+   SUMMARY STATISTICS
+========================= */
 
 .stats-grid {
     display: grid;
@@ -121,12 +144,14 @@ button {
     background: var(--card-background);
     border: 1px solid var(--border-color);
     border-radius: var(--card-radius);
+
     padding: 16px;
     text-align: center;
 }
 
 .stat-card h2 {
     font-size: 24px;
+    font-weight: 700;
 }
 
 .stat-card p {
@@ -135,12 +160,15 @@ button {
 }
 
 
-/* ADD HABIT */
+/* =========================
+   ADD HABIT
+========================= */
 
 .add-habit {
     background: var(--card-background);
     border: 1px solid var(--border-color);
     border-radius: var(--card-radius);
+
     padding: 24px;
     margin-bottom: 16px;
 }
@@ -149,6 +177,7 @@ button {
 .weekly-section h3,
 .habits-header h3 {
     font-size: 16px;
+    font-weight: 600;
     margin-bottom: 16px;
 }
 
@@ -160,11 +189,14 @@ button {
 .habit-input input {
     flex: 1;
     min-width: 0;
-    padding: 12px 16px;
+
     background: var(--background);
     color: var(--text-primary);
+
     border: 1px solid var(--border-color);
     border-radius: 8px;
+
+    padding: 12px 16px;
     outline: none;
 }
 
@@ -177,11 +209,13 @@ button {
 }
 
 .add-btn {
-    padding: 0 20px;
     background: var(--teal);
     color: #06211e;
+
     border: none;
     border-radius: 8px;
+
+    padding: 0 20px;
     font-weight: 600;
 }
 
@@ -190,7 +224,9 @@ button {
 }
 
 
-/* FORM MESSAGE */
+/* =========================
+   FORM MESSAGE
+========================= */
 
 .form-message {
     min-height: 20px;
@@ -204,7 +240,9 @@ button {
 }
 
 
-/* EMOJI PICKER */
+/* =========================
+   EMOJI PICKER
+========================= */
 
 .emoji-list {
     display: flex;
@@ -215,37 +253,99 @@ button {
 .emoji {
     width: 40px;
     height: 40px;
+
     background: var(--background);
     border: 1px solid var(--border-color);
     border-radius: 8px;
+
     font-size: 18px;
 }
 
-.emoji:hover,
+.emoji:hover {
+    border-color: var(--teal);
+}
+
 .emoji.active {
     border: 2px solid var(--teal);
     background: #123a4c;
 }
 
 
-/* WEEKLY SECTION */
+/* =========================
+   WEEKLY CHART
+========================= */
 
 .weekly-section {
     background: var(--card-background);
     border: 1px solid var(--border-color);
     border-radius: var(--card-radius);
+
     padding: 24px;
     margin-bottom: 16px;
 }
 
-.week-placeholder {
+.weekly-chart {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 16px;
+
+    height: 200px;
+    padding: 8px 0;
+}
+
+.day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.percentage {
     color: var(--text-secondary);
-    text-align: center;
-    padding: 20px;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.bar-container {
+    display: flex;
+    align-items: flex-end;
+
+    width: 100%;
+    max-width: 48px;
+    flex: 1;
+
+    background: #07172e;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bar {
+    width: 100%;
+    background: #456b9d;
+    border-radius: 8px;
+
+    transition: height 0.3s ease;
+}
+
+.day-name {
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.day.today .day-name {
+    color: var(--teal-light);
+    font-weight: 700;
+}
+
+.day.today .bar {
+    background: var(--teal);
 }
 
 
-/* HABITS */
+/* =========================
+   HABITS SECTION
+========================= */
 
 .habits-section {
     margin-bottom: 24px;
@@ -253,8 +353,8 @@ button {
 
 .habits-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 16px;
     margin-bottom: 16px;
 }
@@ -262,6 +362,11 @@ button {
 .habits-header h3 {
     margin-bottom: 0;
 }
+
+
+/* =========================
+   FILTER BUTTONS
+========================= */
 
 .filters {
     display: flex;
@@ -271,8 +376,10 @@ button {
 .filter {
     background: var(--card-background);
     color: var(--text-secondary);
+
     border: 1px solid var(--border-color);
     border-radius: 20px;
+
     padding: 8px 16px;
     font-size: 12px;
 }
@@ -288,7 +395,9 @@ button {
 }
 
 
-/* HABIT GRID */
+/* =========================
+   HABIT GRID
+========================= */
 
 .habits-grid {
     display: grid;
@@ -300,8 +409,11 @@ button {
     background: var(--card-background);
     border: 1px solid var(--border-color);
     border-radius: var(--card-radius);
+
     padding: 16px;
-    transition: 0.2s ease;
+
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
 }
 
 .habit-card:hover {
@@ -310,7 +422,9 @@ button {
 }
 
 
-/* HABIT INFO */
+/* =========================
+   HABIT INFORMATION
+========================= */
 
 .habit-info {
     display: flex;
@@ -323,16 +437,20 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 40px;
     height: 40px;
     flex-shrink: 0;
+
     background: #172e49;
     border-radius: 8px;
+
     font-size: 20px;
 }
 
 .habit-info h4 {
     font-size: 14px;
+    font-weight: 600;
 }
 
 .habit-info p {
@@ -340,12 +458,18 @@ button {
     font-size: 11px;
 }
 
+.streak-count {
+    color: #fbbf24 !important;
+}
+
 .delete-btn {
     margin-left: auto;
+
     background: none;
     border: none;
+
     color: var(--text-secondary);
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .delete-btn:hover {
@@ -353,35 +477,46 @@ button {
 }
 
 
-/* COMPLETE BUTTON */
+/* =========================
+   COMPLETE BUTTON
+========================= */
 
 .complete-btn {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     gap: 8px;
+
     width: 100%;
-    padding: 12px;
+
     background: #08182e;
     color: var(--text-primary);
+
     border: 1px solid var(--border-color);
     border-radius: 8px;
+
+    padding: 12px;
+
     font-size: 12px;
     font-weight: 600;
 }
 
 .complete-btn:hover {
     border-color: var(--teal);
+    background: #102c40;
 }
 
 .circle {
     width: 20px;
     height: 20px;
+
     border: 1px solid #91a5c1;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
-/* Completed state */
+
+/* Completed Habit */
 
 .complete-btn.completed {
     background: #103d3b;
@@ -397,20 +532,27 @@ button {
 
 .complete-btn.completed .circle::after {
     content: "✓";
-    color: #06211e;
+
     position: absolute;
     top: -2px;
     left: 4px;
+
+    color: #06211e;
     font-weight: bold;
 }
 
 
-/* EMPTY STATE */
+/* =========================
+   EMPTY STATE
+========================= */
 
 .empty-state {
     grid-column: 1 / -1;
+
     text-align: center;
+
     padding: 40px 20px;
+
     background: var(--card-background);
     border: 1px dashed var(--border-color);
     border-radius: var(--card-radius);
@@ -426,19 +568,28 @@ button {
 }
 
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 
 .footer {
     text-align: center;
     color: var(--text-secondary);
+
     font-size: 12px;
     padding: 24px 0;
 }
 
 
-/* RESPONSIVE */
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
 
 @media (max-width: 768px) {
+
+    .container {
+        padding: 12px;
+    }
 
     .habits-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -456,11 +607,20 @@ button {
         font-size: 20px;
     }
 
+    .weekly-chart {
+        gap: 8px;
+    }
+
     .habits-header {
         flex-wrap: wrap;
     }
+
 }
 
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
 
 @media (max-width: 480px) {
 
@@ -474,6 +634,10 @@ button {
 
     .quote-card h2 {
         font-size: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .stat-card h2 {
@@ -497,6 +661,16 @@ button {
         padding: 12px;
     }
 
+    .weekly-chart {
+        gap: 6px;
+        height: 180px;
+    }
+
+    .percentage,
+    .day-name {
+        font-size: 10px;
+    }
+
     .habits-grid {
         grid-template-columns: 1fr;
     }
@@ -513,4 +687,5 @@ button {
     .filter {
         padding: 8px 12px;
     }
+
 }
