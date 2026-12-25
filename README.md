@@ -5,7 +5,7 @@ Habitly is a responsive habit-tracking web application that helps users build be
 
 ## 🚀 Live Demo
 
-[View Habitly Live]([YOUR_GITHUB_PAGES_LINK](https://kartiksaini88.github.io/Habitly/))
+[View Habitly Live](https://kartiksaini88.github.io/Habitly/)
 
 ## ✨ Features
 
