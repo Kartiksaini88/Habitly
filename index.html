@@ -1,12 +1,16 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Habitly - Habit Tracker</title>
+    <meta name="theme-color" content="#0b1220">
+
+    <meta name="description" content="Habitly - Build better habits, track your streaks and achieve your daily goals.">
+
+    <title>Habitly - Build Better Habits</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -16,28 +20,37 @@
 
     <main class="container">
 
-        <!-- Header -->
         <header class="header">
+
             <div>
                 <h1>Habitly<span>.</span></h1>
                 <p class="date" id="currentDate"></p>
             </div>
 
-            <button class="theme-btn" type="button">☀️</button>
+            <button
+                class="theme-btn"
+                id="themeToggle"
+                type="button"
+                aria-label="Switch to light mode"
+                aria-pressed="true"
+            >
+                ☀️
+            </button>
+
         </header>
 
 
-        <!-- Daily Quote -->
         <section class="quote-card">
-            <h2 id="quoteText">
+
+            <h2 id="quoteText" aria-live="polite">
                 Loading your daily inspiration...
             </h2>
 
             <p id="quoteAuthor">Please wait</p>
+
         </section>
 
 
-        <!-- Summary Statistics -->
         <section class="stats-grid">
 
             <div class="stat-card">
@@ -58,7 +71,6 @@
         </section>
 
 
-        <!-- Add Habit -->
         <section class="add-habit">
 
             <h3>Add a habit</h3>
@@ -71,6 +83,7 @@
                     placeholder="e.g. Stretch for 10 minutes"
                     autocomplete="off"
                     maxlength="60"
+                    aria-label="Enter a new habit"
                 >
 
                 <button type="submit" class="add-btn">
@@ -82,49 +95,47 @@
             <p
                 id="formMessage"
                 class="form-message"
+                role="status"
                 aria-live="polite"
             ></p>
 
 
-            <!-- Emoji Picker -->
             <div class="emoji-list" id="emojiList">
 
-                <button type="button" class="emoji active" data-emoji="💧">💧</button>
+                <button type="button" class="emoji active" data-emoji="💧" aria-label="Water">💧</button>
 
-                <button type="button" class="emoji" data-emoji="📚">📚</button>
+                <button type="button" class="emoji" data-emoji="📚" aria-label="Books">📚</button>
 
-                <button type="button" class="emoji" data-emoji="🏃">🏃</button>
+                <button type="button" class="emoji" data-emoji="🏃" aria-label="Running">🏃</button>
 
-                <button type="button" class="emoji" data-emoji="🧘">🧘</button>
+                <button type="button" class="emoji" data-emoji="🧘" aria-label="Meditation">🧘</button>
 
-                <button type="button" class="emoji" data-emoji="💻">💻</button>
+                <button type="button" class="emoji" data-emoji="💻" aria-label="Coding">💻</button>
 
-                <button type="button" class="emoji" data-emoji="🌅">🌅</button>
+                <button type="button" class="emoji" data-emoji="🌅" aria-label="Morning">🌅</button>
 
-                <button type="button" class="emoji" data-emoji="🎨">🎨</button>
+                <button type="button" class="emoji" data-emoji="🎨" aria-label="Art">🎨</button>
 
-                <button type="button" class="emoji" data-emoji="💪">💪</button>
+                <button type="button" class="emoji" data-emoji="💪" aria-label="Fitness">💪</button>
 
             </div>
 
         </section>
 
 
-        <!-- Weekly Progress Chart -->
         <section class="weekly-section">
 
             <h3>This week</h3>
 
-            <div class="weekly-chart" id="weeklyChart">
-
-                <!-- Chart generated using JavaScript -->
-
-            </div>
+            <div
+                class="weekly-chart"
+                id="weeklyChart"
+                aria-label="Weekly habit completion chart"
+            ></div>
 
         </section>
 
 
-        <!-- Your Habits -->
         <section class="habits-section">
 
             <div class="habits-header">
@@ -137,6 +148,7 @@
                         class="filter active"
                         data-filter="all"
                         type="button"
+                        aria-pressed="true"
                     >
                         All
                     </button>
@@ -145,6 +157,7 @@
                         class="filter"
                         data-filter="done"
                         type="button"
+                        aria-pressed="false"
                     >
                         Done today
                     </button>
@@ -153,6 +166,7 @@
                         class="filter"
                         data-filter="pending"
                         type="button"
+                        aria-pressed="false"
                     >
                         Pending
                     </button>
@@ -161,18 +175,19 @@
 
             </div>
 
-
-            <!-- Habit Cards Generated by JavaScript -->
-            <div class="habits-grid" id="habitsGrid">
-
-            </div>
+            <div class="habits-grid" id="habitsGrid"></div>
 
         </section>
 
 
-        <!-- Footer -->
         <footer class="footer">
-            Built with the CodGen Frontend Internship | codgen.in
+
+            <p>Built with the CodGen Frontend Internship | codgen.in</p>
+
+            <p class="footer-tagline">
+                Small steps. Big changes. 🌱
+            </p>
+
         </footer>
 
     </main>

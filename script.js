@@ -11,7 +11,7 @@ function getDateString(daysAgo = 0) {
 }
 
 function getToday() {
-    return getDateString(0);
+    return getDateString();
 }
 
 function showDate() {
@@ -124,32 +124,33 @@ function saveHabits() {
 const habitForm = document.getElementById("habitForm");
 const habitInput = document.getElementById("habitInput");
 const habitsGrid = document.getElementById("habitsGrid");
+
 const doneCount = document.getElementById("doneCount");
 const bestStreak = document.getElementById("bestStreak");
 const weekRate = document.getElementById("weekRate");
+
 const weeklyChart = document.getElementById("weeklyChart");
 const emojiList = document.getElementById("emojiList");
+
 const formMessage = document.getElementById("formMessage");
+
 const quoteText = document.getElementById("quoteText");
 const quoteAuthor = document.getElementById("quoteAuthor");
+
 const filterButtons = document.querySelectorAll(".filter");
 
+const themeToggle = document.getElementById("themeToggle");
+
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+const systemTheme = window.matchMedia(
+    "(prefers-color-scheme: dark)"
+);
+
 let selectedEmoji = "💧";
-
-emojiList.addEventListener("click", function(event) {
-    const button = event.target.closest(".emoji");
-
-    if (!button) return;
-
-    document.querySelectorAll(".emoji").forEach(emoji => {
-        emoji.classList.remove("active");
-    });
-
-    button.classList.add("active");
-    selectedEmoji = button.dataset.emoji;
-});
-
+let currentFilter = "all";
 let messageTimer;
+let lastCompletedHabit = null;
 
 function showMessage(message, isError = false) {
     clearTimeout(messageTimer);
@@ -163,13 +164,103 @@ function showMessage(message, isError = false) {
     }, 3000);
 }
 
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    const isDark = theme === "dark";
+
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    themeToggle.setAttribute(
+        "aria-pressed",
+        String(isDark)
+    );
+
+    themeMeta.setAttribute(
+        "content",
+        isDark ? "#0b1220" : "#f8fafc"
+    );
+}
+
+function saveTheme(theme) {
+    try {
+        localStorage.setItem("habitlyTheme", theme);
+        return true;
+    } catch (error) {
+        console.error("Theme saving error:", error);
+        return false;
+    }
+}
+
+function loadTheme() {
+    try {
+        const savedTheme = localStorage.getItem("habitlyTheme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+            applyTheme(savedTheme);
+        } else {
+            applyTheme(systemTheme.matches ? "dark" : "light");
+        }
+
+    } catch (error) {
+        console.error("Theme loading error:", error);
+        applyTheme(systemTheme.matches ? "dark" : "light");
+    }
+}
+
+themeToggle.addEventListener("click", function() {
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+    saveTheme(newTheme);
+});
+
+systemTheme.addEventListener("change", function(event) {
+    try {
+        const savedTheme = localStorage.getItem("habitlyTheme");
+
+        if (!savedTheme) {
+            applyTheme(event.matches ? "dark" : "light");
+        }
+    } catch (error) {
+        applyTheme(event.matches ? "dark" : "light");
+    }
+});
+
+function selectEmoji(button) {
+    document.querySelectorAll(".emoji").forEach(emoji => {
+        emoji.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    selectedEmoji = button.dataset.emoji;
+}
+
+emojiList.addEventListener("click", function(event) {
+    const button = event.target.closest(".emoji");
+
+    if (!button) return;
+
+    selectEmoji(button);
+});
+
 habitForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const habitName = habitInput.value.trim();
 
-    if (habitName === "") {
+    if (!habitName) {
         showMessage("Please enter a habit name.", true);
+        habitInput.focus();
         return;
     }
 
@@ -179,6 +270,7 @@ habitForm.addEventListener("submit", function(event) {
 
     if (duplicate) {
         showMessage("This habit already exists!", true);
+        habitInput.focus();
         return;
     }
 
@@ -201,6 +293,7 @@ habitForm.addEventListener("submit", function(event) {
     refreshUI();
 
     showMessage("Habit added successfully!");
+    habitInput.focus();
 });
 
 function calculateStreak(completedDates) {
@@ -217,8 +310,6 @@ function calculateStreak(completedDates) {
 
     return streak;
 }
-
-let currentFilter = "all";
 
 function renderHabits() {
     habitsGrid.replaceChildren();
@@ -239,6 +330,7 @@ function renderHabits() {
 
     if (filteredHabits.length === 0) {
         const empty = document.createElement("div");
+
         empty.className = "empty-state";
 
         const heading = document.createElement("h3");
@@ -246,15 +338,18 @@ function renderHabits() {
 
         if (habits.length === 0) {
             heading.textContent = "No habits yet! 🌱";
+
             description.textContent =
                 "Add your first habit to start your journey.";
         } else {
             heading.textContent = "Nothing to show here.";
+
             description.textContent =
                 "Try selecting another filter.";
         }
 
         empty.append(heading, description);
+
         habitsGrid.appendChild(empty);
 
         return;
@@ -267,30 +362,41 @@ function renderHabits() {
         const streak = calculateStreak(habit.completedDates);
 
         const card = document.createElement("article");
+
         card.className = "habit-card";
 
         const info = document.createElement("div");
+
         info.className = "habit-info";
 
         const icon = document.createElement("span");
+
         icon.className = "habit-icon";
         icon.textContent = habit.emoji;
 
         const details = document.createElement("div");
 
         const name = document.createElement("h4");
+
         name.textContent = habit.name;
 
         const streakText = document.createElement("p");
+
         streakText.className = "streak-count";
+
         streakText.textContent =
             `🔥 ${streak} ${streak === 1 ? "day" : "days"} streak`;
 
-        details.append(name, streakText);
+        if (habit.id === lastCompletedHabit) {
+            streakText.classList.add("bump");
+        }
 
         const deleteButton = document.createElement("button");
+
         deleteButton.className = "delete-btn";
+
         deleteButton.textContent = "🗑";
+
         deleteButton.type = "button";
 
         deleteButton.setAttribute(
@@ -298,14 +404,18 @@ function renderHabits() {
             `Delete ${habit.name}`
         );
 
-        deleteButton.addEventListener("click", () => {
+        deleteButton.addEventListener("click", function() {
             deleteHabit(habit.id);
         });
+
+        details.append(name, streakText);
 
         info.append(icon, details, deleteButton);
 
         const completeButton = document.createElement("button");
+
         completeButton.type = "button";
+
         completeButton.className = "complete-btn";
 
         if (isCompleted) {
@@ -313,16 +423,30 @@ function renderHabits() {
         }
 
         const circle = document.createElement("span");
+
         circle.className = "circle";
 
         const buttonText = document.createElement("span");
+
         buttonText.textContent = isCompleted
             ? "Completed"
             : "Mark as done";
 
         completeButton.append(circle, buttonText);
 
-        completeButton.addEventListener("click", () => {
+        completeButton.setAttribute(
+            "aria-label",
+            isCompleted
+                ? `Mark ${habit.name} as pending`
+                : `Mark ${habit.name} as completed`
+        );
+
+        completeButton.setAttribute(
+            "aria-pressed",
+            String(isCompleted)
+        );
+
+        completeButton.addEventListener("click", function() {
             toggleComplete(habit.id);
         });
 
@@ -330,6 +454,8 @@ function renderHabits() {
 
         habitsGrid.appendChild(card);
     });
+
+    lastCompletedHabit = null;
 }
 
 function toggleComplete(id) {
@@ -338,17 +464,24 @@ function toggleComplete(id) {
     if (!habit) return;
 
     const today = getToday();
+
     const oldDates = [...habit.completedDates];
 
     if (habit.completedDates.includes(today)) {
         habit.completedDates =
             habit.completedDates.filter(date => date !== today);
+
+        lastCompletedHabit = null;
+
     } else {
         habit.completedDates.push(today);
+
+        lastCompletedHabit = id;
     }
 
     if (!saveHabits()) {
         habit.completedDates = oldDates;
+        lastCompletedHabit = null;
         return;
     }
 
@@ -373,6 +506,10 @@ function deleteHabit(id) {
     if (!saveHabits()) {
         habits = oldHabits;
         return;
+    }
+
+    if (lastCompletedHabit === id) {
+        lastCompletedHabit = null;
     }
 
     refreshUI();
@@ -424,8 +561,6 @@ function renderWeeklyChart() {
 
     const today = getToday();
 
-    const days = [];
-
     for (let i = 6; i >= 0; i--) {
         const date = getDateString(i);
 
@@ -448,36 +583,35 @@ function renderWeeklyChart() {
             ? 0
             : Math.round((completed / total) * 100);
 
-        days.push({
-            date,
-            dayName,
-            percentage
-        });
-    }
-
-    days.forEach(day => {
         const dayElement = document.createElement("div");
 
         dayElement.className = "day";
 
-        if (day.date === today) {
+        if (date === today) {
             dayElement.classList.add("today");
         }
 
         const percent = document.createElement("span");
+
         percent.className = "percentage";
-        percent.textContent = `${day.percentage}%`;
+
+        percent.textContent = `${percentage}%`;
 
         const barContainer = document.createElement("div");
+
         barContainer.className = "bar-container";
 
         const bar = document.createElement("div");
+
         bar.className = "bar";
-        bar.style.height = `${day.percentage}%`;
+
+        bar.style.height = `${percentage}%`;
 
         const label = document.createElement("span");
+
         label.className = "day-name";
-        label.textContent = day.dayName;
+
+        label.textContent = dayName;
 
         barContainer.appendChild(bar);
 
@@ -488,16 +622,19 @@ function renderWeeklyChart() {
         );
 
         weeklyChart.appendChild(dayElement);
-    });
+    }
 }
 
 filterButtons.forEach(button => {
     button.addEventListener("click", function() {
         filterButtons.forEach(btn => {
             btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
         });
 
         button.classList.add("active");
+
+        button.setAttribute("aria-pressed", "true");
 
         currentFilter = button.dataset.filter;
 
@@ -507,6 +644,7 @@ filterButtons.forEach(button => {
 
 async function fetchDailyQuote() {
     quoteText.textContent = "Loading your daily inspiration...";
+
     quoteAuthor.textContent = "Please wait";
 
     try {
@@ -521,6 +659,7 @@ async function fetchDailyQuote() {
         const data = await response.json();
 
         quoteText.textContent = `“${data.quote}”`;
+
         quoteAuthor.textContent = `— ${data.author}`;
 
     } catch (error) {
@@ -535,13 +674,19 @@ async function fetchDailyQuote() {
 
 function refreshUI() {
     renderHabits();
+
     updateSummary();
+
     renderWeeklyChart();
 }
 
 function init() {
+    loadTheme();
+
     showDate();
+
     refreshUI();
+
     fetchDailyQuote();
 }
 
